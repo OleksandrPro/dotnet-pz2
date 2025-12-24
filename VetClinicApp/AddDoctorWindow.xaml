@@ -1,0 +1,48 @@
+﻿<Window x:Class="VetClinicApp.AddDoctorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Додати лікаря"
+        Height="330"
+        Width="400"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Новий лікар"
+                   Grid.Row="0"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   Margin="0,0,0,20"/>
+
+        <TextBlock Text="ПІБ лікаря"
+                   Grid.Row="1"
+                   FontWeight="SemiBold"/>
+        <TextBox x:Name="TxtFullName"
+                 Grid.Row="2"
+                 Margin="0,5,0,15"/>
+
+        <TextBlock Text="Спеціалізація"
+                   Grid.Row="3"
+                   FontWeight="SemiBold"/>
+        <TextBox x:Name="TxtSpecialization"
+                 Grid.Row="4"
+                 Margin="0,5,0,25"/>
+
+        <Button Content="Зберегти"
+                Grid.Row="5"
+                Width="120"
+                HorizontalAlignment="Right"
+                Click="BtnSave_Click"/>
+    </Grid>
+</Window>
+
+

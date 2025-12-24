@@ -1,0 +1,123 @@
+﻿<Window x:Class="VetClinicApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Vet Clinic"
+        Height="620"
+        Width="950"
+        Background="#ECEFF1">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0"
+                Background="#263238"
+                Padding="15">
+
+            <StackPanel>
+
+                <TextBlock Text="VetClinic"
+                           Foreground="White"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Margin="0,0,0,20"/>
+
+                <Button Content="➕ Додати тварину"
+                        Margin="0,5"
+                        Click="BtnAddAnimal_Click"/>
+
+                <Button Content="➕ Додати лікаря"
+                        Margin="0,5"
+                        Click="BtnAddDoctor_Click"/>
+
+                <Button Content="➕ Додати візит"
+                        Margin="0,15,0,5"
+                        Click="BtnAddVisit_Click"/>
+
+                <Separator Margin="0,15"/>
+
+                <Button Content="❌ Видалити візит"
+                        Click="BtnDelete_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main content -->
+        <Grid Grid.Column="1"
+              Margin="15">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Filters -->
+            <StackPanel Orientation="Horizontal"
+                        Margin="0,0,0,10">
+
+                <ComboBox x:Name="AnimalComboBox"
+                          Width="180"
+                          DisplayMemberPath="Name"
+                          Margin="0,0,10,0"/>
+
+                <ComboBox x:Name="DoctorComboBox"
+                          Width="180"
+                          DisplayMemberPath="FullName"
+                          Margin="0,0,10,0"/>
+
+                <TextBox x:Name="TxtSearch"
+                         Width="200"
+                         Margin="0,0,10,0"/>
+
+                <Button Content="Скинути"
+                        Click="BtnReset_Click"/>
+            </StackPanel>
+
+            <!-- Table -->
+            <DataGrid x:Name="VisitsDataGrid"
+                      Grid.Row="1"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      RowBackground="White"
+                      AlternatingRowBackground="#F5F5F5">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Дата"
+                                        Binding="{Binding VisitDate}"
+                                        Width="150"/>
+                    <DataGridTextColumn Header="Тварина"
+                                        Binding="{Binding Animal.Name}"
+                                        Width="*"/>
+                    <DataGridTextColumn Header="Лікар"
+                                        Binding="{Binding Doctor.FullName}"
+                                        Width="200"/>
+                    <DataGridTextColumn Header="Ціна"
+                                        Binding="{Binding Price}"
+                                        Width="120"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Pagination -->
+            <StackPanel Grid.Row="2"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        Margin="0,10">
+
+                <Button Content="◀"
+                        Width="50"
+                        Click="BtnPrevPage_Click"/>
+
+                <Button Content="▶"
+                        Width="50"
+                        Margin="10,0,0,0"
+                        Click="BtnNextPage_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
+
+
+

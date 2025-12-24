@@ -1,0 +1,17 @@
+.vs/
+*.user
+*.suo
+
+packages/
+*.nupkg
+
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Xx]64/
+[Xx]86/
+[Bb]uild/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/

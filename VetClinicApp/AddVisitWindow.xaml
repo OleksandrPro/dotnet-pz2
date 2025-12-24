@@ -1,0 +1,41 @@
+﻿<Window x:Class="VetClinicApp.AddVisitWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Додати візит"
+        Height="360"
+        Width="420"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <StackPanel Margin="20">
+
+        <TextBlock Text="Новий візит"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   Margin="0,0,0,15"/>
+
+        <TextBlock Text="Тварина"/>
+        <ComboBox x:Name="CmbAnimal"
+                  DisplayMemberPath="Name"
+                  Margin="0,5,0,10"/>
+
+        <TextBlock Text="Лікар"/>
+        <ComboBox x:Name="CmbDoctor"
+                  DisplayMemberPath="FullName"
+                  Margin="0,5,0,10"/>
+
+        <TextBlock Text="Дата візиту"/>
+        <DatePicker x:Name="DpVisitDate"
+                    Margin="0,5,0,10"/>
+
+        <TextBlock Text="Вартість"/>
+        <TextBox x:Name="TxtPrice"
+                 Margin="0,5,0,20"/>
+
+        <Button Content="Зберегти"
+                Width="120"
+                HorizontalAlignment="Right"
+                Click="BtnSave_Click"/>
+    </StackPanel>
+</Window>
+
